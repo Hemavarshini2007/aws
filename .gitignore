@@ -1,0 +1,5 @@
+frontend/config.js
+backend/samconfig.toml
+backend/.aws-sam/
+__pycache__/
+*.zip
