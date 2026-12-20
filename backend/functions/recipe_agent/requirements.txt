@@ -1,0 +1,1 @@
+strands-agents[gemini]>=1.10
