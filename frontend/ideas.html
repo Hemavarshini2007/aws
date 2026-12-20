@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#f6ecdc" />
+  <title>Ask for a recipe — Andaaz Se</title>
+  <meta name="description" content="Record your dadi cooking and turn her running commentary into a recipe anyone can follow, in 11 Indian languages." />
+  <script>try{var t=localStorage.getItem("andaaz.theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@500;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body class="page-ideas">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Andaaz Se"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how.html" data-i18n="nav.how">How it works</a>
+      <a href="recipes.html" data-i18n="nav.recipes">My recipes</a>
+      <a href="community.html" data-i18n="nav.community">Community</a>
+      <a href="friends.html" data-i18n="nav.friends">Friends</a>
+      <a href="festivals.html" data-i18n="nav.fest">Festivals</a>
+      <a href="ideas.html" data-i18n="nav.ask">Ask a recipe</a>
+      <a href="record.html" class="nav-cta"><i data-icon="mic"></i><span data-i18n="nav.rec">Record</span></a>
+    </nav>
+    <div class="nav-tools" id="navTools">
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="kitchen-side kitchen-l" aria-hidden="true"></div>
+    <div class="kitchen-side kitchen-r" aria-hidden="true"></div>
+    <section class="page-head">
+      <p class="eyebrow" data-i18n="idea.eyebrow">Never learnt this one?</p>
+      <h1 data-i18n="idea.h">Ask for any recipe</h1>
+      <p class="muted sub" data-i18n="idea.sub">Type a dish, like rava laddu, or what's in your kitchen, like potatoes, onion and curd. You get a full recipe with steps right now. It isn't saved, so it never mixes with your family's recipes.</p>
+    </section>
+    <section class="idea-wrap">
+      <form class="idea-form card" id="ideaForm">
+        <label class="sr-only" for="ideaAsk" data-i18n="idea.label">Dish or ingredients</label>
+        <input id="ideaAsk" maxlength="300" autocomplete="off" data-i18n-ph="idea.ph" placeholder="Rava laddu… or: potatoes, onion, curd" />
+        <button class="btn btn-primary" id="ideaGo" type="submit"><i data-icon="sparkle"></i> <span data-i18n="idea.go">Get the recipe</span></button>
+      </form>
+      <div class="idea-chips" id="ideaChips">
+        <span class="muted" data-i18n="idea.try">Try:</span>
+        <button type="button" class="chip" data-ask="Rava laddu">Rava laddu</button>
+        <button type="button" class="chip" data-ask="Poha">Poha</button>
+        <button type="button" class="chip" data-ask="Sambar">Sambar</button>
+        <button type="button" class="chip" data-ask="Gajar ka halwa">Gajar ka halwa</button>
+        <button type="button" class="chip" data-ask="potatoes, onion, curd">potatoes, onion, curd</button>
+      </div>
+      <div id="ideaOut" class="idea-out"></div>
+    </section>
+  </main>
+  <div class="flash hidden" id="flash" role="alert"><div><i data-icon="timer"></i><p id="flashText"></p><button class="btn btn-saffron" id="flashOk" data-i18n="al.stop">Stop alarm</button></div></div>
+
+  <footer class="foot">
+    <a class="brand foot-brand" href="index.html"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <p class="muted" data-i18n="foot.tag">Every family has a recipe that was never written down. Write yours.</p>
+    <svg class="foot-skyline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V44h40v-8h14v8h30V30l10-10 10 10v14h40v-6h20v6h46V26c0-8 10-14 18-14s18 6 18 14v18h38v-9h16v9h50V36l16-12 16 12v8h44v-5h24v5h40V22l9-9 9 9v22h52v-7h18v7h40V30c0-6 8-11 14-11s14 5 14 11v14h46v-8h16v8h38V18l12-12 12 12v26h48v-6h22v6h44V32l10-8 10 8v12h40v-9h14v9h44V26l14-10 14 10v18h44V60z" fill="currentColor"/></svg>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=28"></script>
+  <script src="auth.js?v=28"></script>
+  <script src="i18n.js?v=28"></script>
+  <script src="common.js?v=28"></script>
+  <script src="sample.js?v=28"></script>
+  <script src="shop.js?v=28"></script>
+  <script src="ideas.js?v=28"></script>
+  <script src="chat.js?v=28"></script>
+  <script src="notify.js?v=28"></script>
+</body>
+</html>
