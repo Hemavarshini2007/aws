@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#f6ecdc" />
+  <title>Record — Andaaz Se</title>
+  <meta name="description" content="Record your dadi cooking and turn her running commentary into a recipe anyone can follow, in 11 Indian languages." />
+  <script>try{var t=localStorage.getItem("andaaz.theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@500;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body class="page-record">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Andaaz Se"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how.html" data-i18n="nav.how">How it works</a>
+      <a href="recipes.html" data-i18n="nav.recipes">My recipes</a>
+      <a href="community.html" data-i18n="nav.community">Community</a>
+      <a href="friends.html" data-i18n="nav.friends">Friends</a>
+      <a href="festivals.html" data-i18n="nav.fest">Festivals</a>
+      <a href="ideas.html" data-i18n="nav.ask">Ask a recipe</a>
+      <a href="record.html" class="nav-cta"><i data-icon="mic"></i><span data-i18n="nav.rec">Record</span></a>
+    </nav>
+    <div class="nav-tools" id="navTools">
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <p class="eyebrow" data-i18n="rec.eyebrow">The kitchen studio</p>
+      <h1 data-i18n="rec.h2">Capture a recipe</h1>
+      <p class="muted sub" data-i18n-html="rec.sub"></p>
+    </section>
+    <section class="studio">
+      <div class="card studio-card">
+        <div class="studio-fields">
+          <label><span data-i18n="f.dish">Dish</span> <input id="dishTitle" data-i18n-ph="f.dishPh" maxlength="120" /></label>
+          <label><span data-i18n="f.cook">Who's cooking?</span> <input id="cookName" data-i18n-ph="f.cookPh" maxlength="60" /></label>
+          <label><span data-i18n="f.place">Where is this dish from?</span> <input id="placeName" data-i18n-ph="f.placePh" maxlength="60" /></label>
+          <label class="speaks-field"><span data-i18n="f.speaks">Dadi speaks</span> <select id="speaksLang" class="lang-select"></select></label>
+          <label><span data-i18n="f.lang">Write the recipe in</span> <select id="recipeLang" class="lang-select"></select></label>
+          <div class="cover-pick">
+            <span class="field-label" data-i18n="f.cover">Photo of the dish (optional)</span>
+            <button type="button" class="cover-btn" id="coverBtn"><i data-icon="camera"></i> <span data-i18n="f.coverBtn">Add a photo</span></button>
+            <input type="file" id="coverInput" accept="image/*" hidden />
+          </div>
+        </div>
+        <label class="words-field"><span class="field-label"><i data-icon="edit"></i> <span data-i18n="wd.label">Special words she uses (optional)</span></span>
+          <input id="familyWords" maxlength="400" data-i18n-ph="wd.ph" placeholder="gongura, pappu charu, bhagona = big pot" />
+          <small class="fine" data-i18n="wd.hint">Dish names or family words, separated by commas. The AI will spell them the way your family does.</small></label>
+        <label class="audience-field"><span class="field-label"><i data-icon="users"></i> <span data-i18n="aud.label">Who can see it?</span></span>
+          <select id="audience">
+            <option value="friends" data-i18n="aud.friends">All my friends</option>
+            <option value="close" data-i18n="aud.close">Only my close friends</option>
+            <option value="community" data-i18n="aud.community">Everyone (Community cookbook)</option>
+          </select></label>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="record" role="tab"><i data-icon="mic"></i> <span data-i18n="tab.record2">Record live</span></button>
+          <button class="tab" data-tab="upload" role="tab"><i data-icon="upload"></i> <span data-i18n="tab.upload2">Upload a recording</span></button>
+          <button class="tab" data-tab="youtube" role="tab"><i data-icon="play"></i> <span data-i18n="tab.yt">YouTube link</span></button>
+          <button class="tab" data-tab="photo" role="tab"><i data-icon="camera"></i> <span data-i18n="tab.photo">Photo of a page</span></button>
+          <button class="tab" data-tab="write" role="tab"><i data-icon="edit"></i> <span data-i18n="tab.write">Type or paste</span></button>
+        </div>
+
+        <div class="tab-panel" id="panel-record">
+          <label class="switch video-switch"><input type="checkbox" id="videoCheck" /><span class="switch-ui" aria-hidden="true"></span>
+            <span><b data-i18n="vid.on">Also record video</b> <small class="muted" data-i18n="vid.why">so the AI can see her hands when she says "itna"</small></span></label>
+          <div class="cam hidden" id="cam"><video id="camView" muted playsinline autoplay></video><span class="cam-dot" data-i18n="vid.live">Video</span><span class="cam-frames" id="camFrames"></span></div>
+          <div class="recorder">
+            <div class="rec-controls">
+              <button class="rec-btn" id="recBtn" type="button" data-i18n-title="rec.startStop" aria-label="Record">
+                <span class="rec-glow"></span><span class="rec-ring"></span><span class="rec-core"></span>
+              </button>
+              <button class="pause-btn hidden" id="pauseBtn" type="button"><i data-icon="pause"></i> <span data-i18n="rec.pause">Pause</span></button>
+            </div>
+            <div class="rec-info">
+              <div class="rec-time" id="recTime">00:00</div>
+              <div class="rec-status" id="recStatus" aria-live="polite"></div>
+            </div>
+            <canvas id="wave" class="wave" width="600" height="90"></canvas>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-upload">
+          <label class="drop" id="drop">
+            <input type="file" id="fileInput" accept="audio/*,video/mp4,video/webm" hidden />
+            <i data-icon="upload" class="ic ic-big ic-saffron"></i>
+            <span><b data-i18n="drop.b">Drop a voice note or video</b><br /><span data-i18n="drop.s"></span></span>
+          </label>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-youtube">
+          <p class="muted write-hint" data-i18n="yt.hint">Found a cooking video full of "thoda sa, aise daalo"? Paste a public YouTube link. The AI watches it and writes a proper recipe with real measures, in the language you chose above.</p>
+          <label class="yt-field"><span class="sr-only" data-i18n="tab.yt">YouTube link</span>
+            <input id="ytUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" /></label>
+          <p class="fine" data-i18n="yt.note">Only public videos work. Please use videos you have the right to use.</p>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-photo">
+          <p class="muted write-hint" data-i18n="pg.hint">Have dadi's recipe in an old notebook or a letter? Take a clear photo of the page (up to 6 pages). The AI reads her handwriting, in any language, and turns it into a recipe card in the language you chose above.</p>
+          <div class="pages" id="pages"></div>
+          <div class="page-btns">
+            <button type="button" class="btn btn-saffron" id="pageCam"><i data-icon="camera"></i> <span data-i18n="pg.take">Take a photo</span></button>
+            <button type="button" class="btn btn-ghost" id="pagePick"><i data-icon="upload"></i> <span data-i18n="pg.pick">Choose from gallery</span></button>
+          </div>
+          <input type="file" id="pageCamInput" accept="image/*" capture="environment" hidden />
+          <input type="file" id="pagePickInput" accept="image/*" multiple hidden />
+          <p class="fine" data-i18n="pg.tip">Tip: lay the page flat in good light, and keep the whole page in the photo.</p>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-write">
+          <p class="muted write-hint" data-i18n="wr.hint">Have dadi's recipe in a notebook, a letter or a WhatsApp message? Type or paste it here, in any language. We will turn it into a recipe card in the language you chose above.</p>
+          <label class="sr-only" for="writtenText" data-i18n="tab.write">Type or paste</label>
+          <textarea id="writtenText" class="written" rows="11" maxlength="12000" data-i18n-ph="wr.ph"></textarea>
+          <p class="fine write-count"><span id="writtenCount">0</span> / 12000</p>
+        </div>
+
+        <div class="preview hidden" id="preview">
+          <audio id="previewAudio" controls preload="metadata"></audio>
+          <a class="btn btn-small btn-ghost" id="saveBtn" download><i data-icon="download"></i> <span data-i18n="rec.save2">Save a copy</span></a>
+          <button class="btn btn-small btn-ghost" id="resetBtn" data-i18n="rec.reset">Start over</button>
+        </div>
+
+        <div class="moments">
+          <div class="moments-head">
+            <div>
+              <h3 data-i18n="mom.h">Moments</h3>
+              <p data-i18n="mom.p"></p>
+            </div>
+            <button class="btn btn-saffron" id="markBtn" disabled><i data-icon="sparkle"></i> <span data-i18n="mom.mark2">Mark moment</span></button>
+          </div>
+          <ul class="moment-list" id="momentList"></ul>
+        </div>
+
+        <div class="studio-foot">
+          <p class="fine" id="apiNote"></p>
+          <button class="btn btn-primary btn-lg" id="submitBtn" disabled data-i18n="rec.submit">Turn into a recipe ✨</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="photoInput" accept="image/*" capture="environment" hidden />
+
+  <footer class="foot">
+    <a class="brand foot-brand" href="index.html"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <p class="muted" data-i18n="foot.tag">Every family has a recipe that was never written down. Write yours.</p>
+    <svg class="foot-skyline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V44h40v-8h14v8h30V30l10-10 10 10v14h40v-6h20v6h46V26c0-8 10-14 18-14s18 6 18 14v18h38v-9h16v9h50V36l16-12 16 12v8h44v-5h24v5h40V22l9-9 9 9v22h52v-7h18v7h40V30c0-6 8-11 14-11s14 5 14 11v14h46v-8h16v8h38V18l12-12 12 12v26h48v-6h22v6h44V32l10-8 10 8v12h40v-9h14v9h44V26l14-10 14 10v18h44V60z" fill="currentColor"/></svg>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=28"></script>
+  <script src="auth.js?v=28"></script>
+  <script src="i18n.js?v=28"></script>
+  <script src="common.js?v=28"></script>
+  <script src="record.js?v=28"></script>
+  <script src="chat.js?v=28"></script>
+  <script src="notify.js?v=28"></script>
+</body>
+</html>
