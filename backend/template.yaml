@@ -1,0 +1,295 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Andaaz Se - turn dadi's running commentary into a recipe a first-timer can follow.
+  Amazon Cognito (sign-in) + S3 (audio, photos, recipes) + Amazon Transcribe (11 Indian languages)
+  + a Strands Agent on AWS Lambda (Bedrock or Gemini) + API Gateway.
+
+Parameters:
+  ModelId:
+    Type: String
+    # Strands' own default Bedrock model. If your Bedrock "Model catalog" lists a newer
+    # Claude model (for example Claude Opus 5.5), paste its inference profile ID here.
+    Default: global.anthropic.claude-sonnet-4-6
+    Description: Bedrock model (inference profile) ID the recipe agent uses.
+  ModelProvider:
+    Type: String
+    Default: bedrock
+    AllowedValues: [bedrock, gemini]
+    Description: Which AI the Strands agent uses. Use gemini if Bedrock is blocked on your account.
+  GeminiApiKey:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Only for ModelProvider=gemini. Free key from https://aistudio.google.com/apikey
+  YouTubeApiKey:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional. A YouTube Data API v3 key, so recipe cards can show a picture from a YouTube video of the dish. Leave empty to use Wikipedia photos only.
+  GeminiModelId:
+    Type: String
+    Default: gemini-3.5-flash-lite
+    Description: Only for ModelProvider=gemini.
+  LanguageOptions:
+    Type: String
+    Default: hi-IN,en-IN
+    Description: Fallback languages for Transcribe when a recording doesn't say which language dadi speaks.
+
+Globals:
+  Function:
+    Runtime: python3.14
+    Architectures: [x86_64]
+    Environment:
+      Variables:
+        BUCKET: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}"
+
+Resources:
+  # ---------- Storage ----------
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      # A fixed name avoids a circular dependency between the bucket and its event Lambda.
+      BucketName: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins: ["*"]
+            AllowedMethods: [GET, PUT, HEAD]
+            AllowedHeaders: ["*"]
+            MaxAge: 3000
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-raw-transcripts
+            Status: Enabled
+            Prefix: transcripts/
+            ExpirationInDays: 30
+
+  # ---------- Sign-in (Amazon Cognito) ----------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "${AWS::StackName}-users"
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - { Name: verified_email, Priority: 1 }
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
+          RequireNumbers: true
+          RequireSymbols: false
+      Schema:
+        - { Name: email, Required: true, Mutable: true, AttributeDataType: String }
+        - { Name: name, Required: true, Mutable: true, AttributeDataType: String }
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: "Your Andaaz Se code"
+        EmailMessage: "Namaste! Your Andaaz Se verification code is {####}"
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: andaaz-se-web
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      IdTokenValidity: 1
+      AccessTokenValidity: 1
+      RefreshTokenValidity: 30
+      TokenValidityUnits: { IdToken: hours, AccessToken: hours, RefreshToken: days }
+
+  # ---------- HTTP API ----------
+  AndaazApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, authorization]
+      Auth:
+        DefaultAuthorizer: CognitoAuth
+        Authorizers:
+          CognitoAuth:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+              audience: [!Ref UserPoolClient]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/api/
+      Handler: app.handler
+      Timeout: 29
+      MemorySize: 512
+      Environment:
+        Variables:
+          LANGUAGE_OPTIONS: !Ref LanguageOptions
+          AGENT_FUNCTION: !Ref RecipeAgentFunction
+          USER_POOL_CLIENT_ID: !Ref UserPoolClient
+          USER_POOL_ID: !Ref UserPool
+          YOUTUBE_API_KEY: !Ref YouTubeApiKey
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref RecipeAgentFunction
+        - Statement:
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject, s3:DeleteObject, s3:ListBucket]
+              Resource:
+                - !Sub "arn:aws:s3:::andaaz-se-${AWS::AccountId}-${AWS::Region}"
+                - !Sub "arn:aws:s3:::andaaz-se-${AWS::AccountId}-${AWS::Region}/*"
+            - Effect: Allow
+              Action: [transcribe:StartTranscriptionJob, transcribe:GetTranscriptionJob, transcribe:CreateVocabulary, transcribe:ListVocabularies]
+              Resource: "*"
+            - Effect: Allow
+              Action: [cognito-idp:ListUsers]
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        CreateJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /jobs, Method: POST }
+        StartJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/start", Method: POST }
+        GetJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}", Method: GET }
+        TranslateJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/translate", Method: POST }
+        ShareJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/share", Method: POST }
+        DeleteJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/delete", Method: POST }
+        MyRecipes:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /me/recipes, Method: GET }
+        Community:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /community, Method: GET }
+        EditJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/edit", Method: POST }
+        RewriteJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/rewrite", Method: POST }
+        Favs:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /me/favs, Method: GET }
+        FavJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /favs, Method: POST }
+        YoutubeJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/youtube", Method: POST }
+        FestivalsJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/festivals", Method: POST }
+        TextJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/text", Method: POST }
+        FriendClose:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /friends/close, Method: POST }
+        IdeasSave:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /ideas/save, Method: POST }
+        PhotoJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/photo", Method: POST }
+        DishPhoto:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /photo, Method: GET }
+        Ideas:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /ideas, Method: POST }
+        Chat:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /chat, Method: POST }
+        RetryJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/retry", Method: POST }
+        CoverJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/cover", Method: POST }
+        GetReviews:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/reviews", Method: GET }
+        ReviewJob:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/jobs/{id}/review", Method: POST }
+        Friends:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/friends", Method: GET }
+        FriendRequest:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/friends/request", Method: POST }
+        FriendRespond:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/friends/respond", Method: POST }
+        FriendRemove:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/friends/remove", Method: POST }
+        FriendRecipes:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/friends/{sub}/recipes", Method: GET }
+        PublicConfig:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: /config, Method: GET, Auth: { Authorizer: NONE } }
+        UiText:
+          Type: HttpApi
+          Properties: { ApiId: !Ref AndaazApi, Path: "/i18n/{lang}", Method: GET, Auth: { Authorizer: NONE } }
+
+  # ---------- Strands recipe agent ----------
+  RecipeAgentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/recipe_agent/
+      Handler: app.handler
+      Timeout: 600
+      MemorySize: 1024
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModelId
+          MODEL_PROVIDER: !Ref ModelProvider
+          GEMINI_API_KEY: !Ref GeminiApiKey
+          GEMINI_MODEL_ID: !Ref GeminiModelId
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+              Resource: !Sub "arn:aws:s3:::andaaz-se-${AWS::AccountId}-${AWS::Region}/*"
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource: "*"
+      Events:
+        TranscriptReady:
+          Type: S3
+          Properties:
+            Bucket: !Ref MediaBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - { Name: prefix, Value: transcripts/ }
+                  - { Name: suffix, Value: .json }
+
+Outputs:
+  ApiUrl:
+    Description: Paste this into frontend/config.js
+    Value: !Sub "https://${AndaazApi}.execute-api.${AWS::Region}.amazonaws.com"
+  BucketName:
+    Value: !Ref MediaBucket
+  UserPoolId:
+    Value: !Ref UserPool
