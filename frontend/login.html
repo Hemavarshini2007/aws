@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#f6ecdc" />
+  <title>Sign in — Andaaz Se</title>
+  <meta name="description" content="Record your dadi cooking and turn her running commentary into a recipe anyone can follow, in 11 Indian languages." />
+  <script>try{var t=localStorage.getItem("andaaz.theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@500;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body class="page-login">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Andaaz Se"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <nav class="nav-links" aria-label="Main"></nav>
+    <div class="nav-tools" id="navTools">
+      
+    </div>
+  </header>
+
+  <main class="auth-wrap" id="main">
+    <section class="auth-side">
+      <p class="eyebrow" data-i18n="auth.eyebrow">Welcome to Andaaz Se</p>
+      <h1 data-i18n-html="home.h1b">Taste the tradition.<br /><em>Preserve the memory.</em></h1>
+      <ul class="auth-points">
+        <li><i data-icon="mic" class="ic ic-chilli"></i><span data-i18n="auth.p1"></span></li>
+        <li><i data-icon="globe" class="ic ic-turmeric"></i><span data-i18n="auth.p2"></span></li>
+        <li><i data-icon="lock" class="ic ic-cardamom"></i><span data-i18n="auth.p3"></span></li>
+        <li><i data-icon="users" class="ic ic-saffron"></i><span data-i18n="auth.p4"></span></li>
+      </ul>
+      <p class="auth-quote hand" data-i18n="auth.quote">“thoda sa ghee, jab tak rang badal na jaye…”</p>
+    </section>
+
+    <section class="card auth-card">
+      <form class="auth-step" id="stepSignin">
+        <h2 data-i18n="auth.signinH">Sign in</h2>
+        <p class="muted" data-i18n="auth.signinSub"></p>
+        <label><span data-i18n="auth.email">Email</span><input type="email" name="email" autocomplete="email" required /></label>
+        <label><span data-i18n="auth.password">Password</span><span class="pw"><input type="password" name="password" autocomplete="current-password" required /><button type="button" class="eye" data-i18n-title="auth.show" aria-label="Show password"><i data-icon="eye"></i></button></span></label>
+        <p class="auth-err" hidden></p>
+        <button class="btn btn-primary btn-lg auth-go" type="submit" data-i18n="auth.signin">Sign in</button>
+        <p class="auth-links"><a href="#" data-go="forgot" data-i18n="auth.forgot">Forgot password?</a></p>
+        <p class="auth-switch"><a href="#" data-go="signup" data-i18n-html="auth.toSignup"></a></p>
+      </form>
+
+      <form class="auth-step hidden" id="stepSignup">
+        <h2 data-i18n="auth.signupH">Create your account</h2>
+        <p class="muted" data-i18n="auth.signupSub"></p>
+        <label><span data-i18n="auth.name">Your name</span><input name="name" autocomplete="name" maxlength="60" required data-i18n-ph="auth.namePh" /></label>
+        <label><span data-i18n="auth.email">Email</span><input type="email" name="email" autocomplete="email" required /></label>
+        <label><span data-i18n="auth.password">Password</span><span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required /><button type="button" class="eye" data-i18n-title="auth.show" aria-label="Show password"><i data-icon="eye"></i></button></span>
+          <small class="muted" data-i18n="auth.pwHint"></small></label>
+        <p class="auth-err" hidden></p>
+        <button class="btn btn-primary btn-lg auth-go" type="submit" data-i18n="auth.signup">Create account</button>
+        <p class="auth-switch"><a href="#" data-go="signin" data-i18n-html="auth.toSignin"></a></p>
+      </form>
+
+      <form class="auth-step hidden" id="stepVerify">
+        <i data-icon="mail" class="ic ic-big ic-saffron"></i>
+        <h2 data-i18n="auth.verifyH">Check your email</h2>
+        <p class="muted" id="verifySub"></p>
+        <label><span data-i18n="auth.code">Code</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required class="code-input" /></label>
+        <p class="auth-err" hidden></p>
+        <button class="btn btn-primary btn-lg auth-go" type="submit" data-i18n="auth.verify">Verify and continue</button>
+        <p class="auth-links"><a href="#" id="resendBtn" data-i18n="auth.resend">Send the code again</a></p>
+        <p class="auth-switch"><a href="#" data-go="signin" data-i18n="auth.back">← Back to sign in</a></p>
+      </form>
+
+      <form class="auth-step hidden" id="stepForgot">
+        <h2 data-i18n="auth.resetH">Reset your password</h2>
+        <p class="muted" data-i18n="auth.resetSub"></p>
+        <label><span data-i18n="auth.email">Email</span><input type="email" name="email" autocomplete="email" required /></label>
+        <div class="reset-more hidden">
+          <label><span data-i18n="auth.code">Code</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" class="code-input" /></label>
+          <label><span data-i18n="auth.newPw">New password</span><span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" /><button type="button" class="eye" data-i18n-title="auth.show" aria-label="Show password"><i data-icon="eye"></i></button></span>
+            <small class="muted" data-i18n="auth.pwHint"></small></label>
+        </div>
+        <p class="auth-err" hidden></p>
+        <button class="btn btn-primary btn-lg auth-go" type="submit" data-i18n="auth.sendCode">Send code</button>
+        <p class="auth-switch"><a href="#" data-go="signin" data-i18n="auth.back">← Back to sign in</a></p>
+      </form>
+      <p class="fine center hidden" id="demoNote" data-i18n="auth.demo"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand foot-brand" href="index.html"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <p class="muted" data-i18n="foot.tag">Every family has a recipe that was never written down. Write yours.</p>
+    <svg class="foot-skyline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V44h40v-8h14v8h30V30l10-10 10 10v14h40v-6h20v6h46V26c0-8 10-14 18-14s18 6 18 14v18h38v-9h16v9h50V36l16-12 16 12v8h44v-5h24v5h40V22l9-9 9 9v22h52v-7h18v7h40V30c0-6 8-11 14-11s14 5 14 11v14h46v-8h16v8h38V18l12-12 12 12v26h48v-6h22v6h44V32l10-8 10 8v12h40v-9h14v9h44V26l14-10 14 10v18h44V60z" fill="currentColor"/></svg>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=28"></script>
+  <script src="auth.js?v=28"></script>
+  <script src="i18n.js?v=28"></script>
+  <script src="common.js?v=28"></script>
+  <script src="login.js?v=28"></script>
+  <script src="chat.js?v=28"></script>
+  <script src="notify.js?v=28"></script>
+</body>
+</html>
