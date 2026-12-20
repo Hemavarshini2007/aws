@@ -3,3 +3,4 @@ backend/samconfig.toml
 backend/.aws-sam/
 __pycache__/
 *.zip
+BEGINNER-GUIDE.md
