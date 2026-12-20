@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#f6ecdc" />
+  <title>Andaaz Se — taste the tradition, preserve the memory</title>
+  <meta name="description" content="Record your dadi cooking and turn her running commentary into a recipe anyone can follow, in 11 Indian languages." />
+  <script>try{var t=localStorage.getItem("andaaz.theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@500;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body class="page-home">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Andaaz Se"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how.html" data-i18n="nav.how">How it works</a>
+      <a href="recipes.html" data-i18n="nav.recipes">My recipes</a>
+      <a href="community.html" data-i18n="nav.community">Community</a>
+      <a href="friends.html" data-i18n="nav.friends">Friends</a>
+      <a href="festivals.html" data-i18n="nav.fest">Festivals</a>
+      <a href="ideas.html" data-i18n="nav.ask">Ask a recipe</a>
+      <a href="record.html" class="nav-cta"><i data-icon="mic"></i><span data-i18n="nav.rec">Record</span></a>
+    </nav>
+    <div class="nav-tools" id="navTools">
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-home">
+      <img class="hero-leaves" src="img/leaves.png" width="110" height="105" alt="" aria-hidden="true" />
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="script-cycle" aria-hidden="true"><span lang="en" style="--i:0">Andaaz Se</span><span lang="hi" style="--i:1">अंदाज़ से</span><span lang="te" style="--i:2">అందాజ్ సే</span><span lang="ta" style="--i:3">அந்தாஸ் சே</span><span lang="bn" style="--i:4">আন্দাজ সে</span><span lang="mr" style="--i:5">अंदाज से</span><span lang="gu" style="--i:6">અંદાઝ સે</span><span lang="kn" style="--i:7">ಅಂದಾಜ್ ಸೆ</span><span lang="ml" style="--i:8">അന്ദാസ് സേ</span><span lang="pa" style="--i:9">ਅੰਦਾਜ਼ ਸੇ</span><span lang="or" style="--i:10">ଅନ୍ଦାଜ ସେ</span></span></p>
+        <h1 data-i18n-html="home.h1b">Taste the tradition.<br /><em>Preserve the memory.</em></h1>
+        <p class="lede" data-i18n-html="home.lede2">Some recipes are never written. They're remembered.<br />Now, they're yours to recreate.</p>
+        <p class="lede-sm" data-i18n="home.lede3">Record your dadi while she cooks. We listen in her language and write a recipe anyone can follow, in yours.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="record.html"><i data-icon="mic"></i> <span data-i18n="home.ctaRecord">Start recording</span></a>
+          <a class="btn btn-ghost btn-lg" href="community.html"><span data-i18n="home.ctaCommunity">Explore community</span> <i data-icon="arrow"></i></a>
+        </div>
+        <div class="lang-chips" id="homeLangs"></div>
+      </div>
+      <div class="hero-scene"><div class="scene-box">
+        <img src="img/home-kitchen.jpg" width="1800" height="1542" alt="A grandmother telling her granddaughter a family recipe in the kitchen, while the phone records" />
+        <span class="bub" lang="te" style="--l:20.61;--t:26.83;--w:16.02;--h:5.69;--d:0s">అమ్మమ్మ చెప్పింది…</span>
+        <span class="bub" style="--l:40.39;--t:23.74;--w:15.74;--h:5.85;--d:.25s">Dadi ke nuskhe…</span>
+        <span class="bub" style="--l:56.55;--t:28.94;--w:16.99;--h:6.02;--d:.5s">Grandma's recipe…</span>
+        <span class="bub bub-2" lang="ta" style="--l:64.76;--t:38.70;--w:11.84;--h:8.46;--d:.75s">பாட்டி<br />சொல்கிறாள்…</span>
+      </div></div>
+    </section>
+
+    <section class="coming-up hidden" id="comingUp" aria-live="polite"></section>
+
+    <section class="band reveal">
+      <div class="section-head">
+        <h2 class="flourish" data-i18n="home.comH">Community Cookbook</h2>
+        <p class="muted" data-i18n="foot.tag">Every family has a recipe that was never written down. Write yours.</p>
+      </div>
+      <div class="book book-4" id="homeBook"></div>
+      <p class="center"><a class="btn btn-ghost" href="community.html"><span data-i18n="home.comAll">See all recipes</span> <i data-icon="arrow"></i></a></p>
+    </section>
+
+    <section class="band reveal">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="tiles.eyebrow">Three pages, one recipe</p>
+        <h2 data-i18n-html="tiles.h2">Record it. <em>Cook it.</em> Enjoy it.</h2>
+      </div>
+      <div class="tiles">
+        <a class="tile card reveal" href="record.html">
+          <i data-icon="mic" class="ic ic-big ic-chilli"></i>
+          <h3 data-i18n="tile1.h">Record</h3>
+          <p data-i18n="tile1.p"></p>
+          <span class="tile-go"><span data-i18n="tile1.go"></span></span>
+        </a>
+        <a class="tile card reveal" href="recipes.html">
+          <i data-icon="book" class="ic ic-big ic-turmeric"></i>
+          <h3 data-i18n="tile2.h">My recipes</h3>
+          <p data-i18n="tile2.p"></p>
+          <span class="tile-go"><span data-i18n="tile2.go"></span></span>
+        </a>
+        <a class="tile card reveal" href="friends.html">
+          <i data-icon="users" class="ic ic-big ic-cardamom"></i>
+          <h3 data-i18n="tile3.h2">Friends &amp; family</h3>
+          <p data-i18n="tile3.p2"></p>
+          <span class="tile-go"><span data-i18n="tile3.go2"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="band reveal">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="acc.eyebrow">Made for every kitchen</p>
+        <h2 data-i18n-html="acc.h2">Easy for <em>everyone</em> to cook along</h2>
+      </div>
+      <ul class="feature-grid">
+        <li class="card reveal"><i data-icon="headphones" class="ic ic-saffron"></i><h3 data-i18n="acc1.h">Hands-free cook mode</h3><p data-i18n="acc1.p"></p></li>
+        <li class="card reveal"><i data-icon="cc" class="ic ic-clove"></i><h3 data-i18n="acc2.h">Captions on her voice</h3><p data-i18n="acc2.p"></p></li>
+        <li class="card reveal"><i data-icon="timer" class="ic ic-chilli"></i><h3 data-i18n="acc3.h">Flashing timers</h3><p data-i18n="acc3.p"></p></li>
+        <li class="card reveal"><i data-icon="shield" class="ic ic-cardamom"></i><h3 data-i18n="acc4.h">Allergy &amp; health notes</h3><p data-i18n="acc4.p"></p></li>
+        <li class="card reveal"><i data-icon="globe" class="ic ic-turmeric"></i><h3 data-i18n="acc5.h">11 Indian languages</h3><p data-i18n="acc5.p"></p></li>
+        <li class="card reveal"><i data-icon="moon" class="ic ic-indigo"></i><h3 data-i18n="acc6.h">Night kitchen mode</h3><p data-i18n="acc6.p"></p></li>
+      </ul>
+    </section>
+
+    <section class="quote-band reveal">
+      <p class="big-quote" data-i18n-html="quote.big"></p>
+      <p class="muted" data-i18n="quote.sub"></p>
+    </section>
+
+    <section class="cta-band reveal">
+      <svg class="cta-pot" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 40c0 34 18 50 40 50s40-16 40-50z" fill="#b0582a"/><ellipse cx="60" cy="40" rx="42" ry="10" fill="#7a3a1c"/><ellipse cx="60" cy="41" rx="36" ry="7" fill="#e08a3a"/><path d="M45 28c-6-8 6-12 0-20M60 26c-6-8 6-12 0-20M75 28c-6-8 6-12 0-20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/></svg>
+      <div>
+        <h2 data-i18n="cta.h">Share your recipe story!</h2>
+        <p data-i18n="cta.p">Help keep our food memories alive for generations.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="record.html"><span data-i18n="cta.btn">Add a recipe</span> <i data-icon="plus"></i></a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand foot-brand" href="index.html"><svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29c0-9 1-15 9-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 17c-6 1-11-2-12-9 7-1 11 3 12 9z" fill="var(--olive-soft)" stroke="currentColor" stroke-width="1.3"/><path d="M19 13c1-6 5-9 10-9-0 6-4 10-10 9z" fill="var(--turmeric-soft)" stroke="currentColor" stroke-width="1.3"/></svg><span class="brand-en">Andaaz Se</span></a>
+    <p class="muted" data-i18n="foot.tag">Every family has a recipe that was never written down. Write yours.</p>
+    <svg class="foot-skyline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V44h40v-8h14v8h30V30l10-10 10 10v14h40v-6h20v6h46V26c0-8 10-14 18-14s18 6 18 14v18h38v-9h16v9h50V36l16-12 16 12v8h44v-5h24v5h40V22l9-9 9 9v22h52v-7h18v7h40V30c0-6 8-11 14-11s14 5 14 11v14h46v-8h16v8h38V18l12-12 12 12v26h48v-6h22v6h44V32l10-8 10 8v12h40v-9h14v9h44V26l14-10 14 10v18h44V60z" fill="currentColor"/></svg>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=28"></script>
+  <script src="auth.js?v=28"></script>
+  <script src="i18n.js?v=28"></script>
+  <script src="common.js?v=28"></script>
+  <script src="sample.js?v=28"></script>
+  <script src="cards.js?v=28"></script>
+  <script src="festivals-data.js?v=28"></script>
+  <script src="home.js?v=28"></script>
+  <script src="chat.js?v=28"></script>
+  <script src="notify.js?v=28"></script>
+</body>
+</html>
